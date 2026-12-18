@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsightBridge Partners — Evidence for impact across Africa</title>
+<meta name="description" content="InsightBridge Partners Ltd is an Africa-focused consulting firm generating rigorous, usable evidence for lasting social change.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#181B21;
+    --midnight:#21262E;
+    --ivory:#E7ECF2;
+    --white:#FFFFFF;
+    --gold:#B85C38;
+    --gold-soft:#E8B088;
+    --slate:#5C626B;
+    --slate-soft:#7E8590;
+    --line:#D7DCE2;
+    --line-dark:rgba(184,92,56,.35);
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --ease-out: cubic-bezier(.16,1,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-optical-sizing:auto}
+  body{font-family:var(--sans);color:var(--navy);background:var(--ivory);line-height:1.7;font-weight:400;font-size:17px;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:var(--navy)}
+  em,i{font-style:normal}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+
+  /* Scroll progress */
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:200;transition:width .1s linear}
+
+  /* Reveal primitives */
+  [data-reveal]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out)}
+  [data-reveal].in{opacity:1;transform:none}
+  [data-reveal="left"]{transform:translateX(-40px)}
+  [data-reveal="right"]{transform:translateX(40px)}
+  [data-reveal="scale"]{transform:scale(.94)}
+  [data-stagger]>*{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+  [data-stagger].in>*{opacity:1;transform:none}
+  [data-stagger].in>*:nth-child(1){transition-delay:.06s}
+  [data-stagger].in>*:nth-child(2){transition-delay:.14s}
+  [data-stagger].in>*:nth-child(3){transition-delay:.22s}
+  [data-stagger].in>*:nth-child(4){transition-delay:.30s}
+  [data-stagger].in>*:nth-child(5){transition-delay:.38s}
+  [data-stagger].in>*:nth-child(6){transition-delay:.46s}
+
+  /* ---------- Header ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .4s var(--ease)}
+  header.scrolled{background:rgba(247,246,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:84px;transition:height .4s}
+  header.scrolled nav{height:70px}
+  .brand{display:flex;align-items:center;gap:13px;font-family:var(--serif);font-weight:600;font-size:23px;color:var(--navy)}
+  .brand .mark{width:36px;height:36px;position:relative;display:flex;align-items:center;justify-content:center}
+  .brand .mark span{position:absolute;border:1.5px solid var(--gold)}
+  .brand .mark span:nth-child(1){width:36px;height:36px;transform:rotate(45deg);transition:transform .6s var(--ease)}
+  .brand .mark span:nth-child(2){width:14px;height:14px;background:var(--gold);transform:rotate(45deg)}
+  .brand:hover .mark span:nth-child(1){transform:rotate(135deg)}
+  .brand small{display:block;font-family:var(--sans);font-weight:400;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--slate)}
+  .menu{display:flex;align-items:center;gap:38px}
+  .menu a{font-size:13.5px;font-weight:500;color:var(--navy);letter-spacing:.02em;position:relative;padding:6px 0}
+  .menu a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+  .menu a:not(.nav-cta):hover::after{transform:scaleX(1);transform-origin:left}
+  .menu .nav-cta{font-size:13px;font-weight:600;letter-spacing:.06em;color:#fff;background:var(--navy);padding:14px 26px;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px}
+  .nav-cta span{position:relative;z-index:1}
+  .nav-cta::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(100%);transition:transform .45s var(--ease)}
+  .nav-cta:hover::before{transform:translateY(0)}
+  .nav-cta:hover span{color:var(--navy)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;z-index:110}
+  .burger span{width:24px;height:1.5px;background:var(--navy);transition:.3s}
+  /* Header over dark hero (not yet scrolled) */
+  header:not(.scrolled) .menu a{color:rgba(255,255,255,.88)}
+  header:not(.scrolled) .menu a:hover{color:#fff}
+  header:not(.scrolled) .menu .nav-cta{background:var(--gold);color:var(--navy)}
+  header:not(.scrolled) .menu .nav-cta:hover{background:var(--gold-soft);color:var(--navy)}
+  header:not(.scrolled) .brand{color:#fff}
+  header:not(.scrolled) .brand small{color:rgba(255,255,255,.62)}
+  header:not(.scrolled) .burger span{background:#fff}
+
+  /* ---------- Hero (editorial split) ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;background:var(--navy);color:#fff;overflow:hidden}
+  .hero-bg{position:absolute;inset:0}
+  .hero-bg .img{position:absolute;inset:0;background-image:url('https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e6abe50762e6.jpg');background-size:cover;background-position:center;will-change:transform;animation:kenburns 18s ease-in-out infinite alternate}
+  @keyframes kenburns{0%{transform:scale(1.05) translate(0,0)}100%{transform:scale(1.16) translate(-2%,-3%)}}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,27,33,.95) 0%,rgba(24,27,33,.6) 45%,rgba(24,27,33,.2) 100%)}
+  .hero-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,27,33,.7) 0%,rgba(24,27,33,0) 40%)}
+  .hero-inner{position:relative;width:100%;padding:120px 0 90px}
+  .hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:end}
+  .hero-eyebrow{display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:36px}
+  .hero-eyebrow .line{width:54px;height:1px;background:var(--gold);display:inline-block;animation:drawline 1.4s var(--ease-out) .3s both;transform-origin:left}
+  @keyframes drawline{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+  h1.hero-title{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,92px);line-height:.98;letter-spacing:-.02em;color:#fff}
+  h1.hero-title .line-w{display:block;overflow:hidden}
+  h1.hero-title .line-w span{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease-out) forwards}
+  h1.hero-title .line-w:nth-child(1) span{animation-delay:.2s}
+  h1.hero-title .line-w:nth-child(2) span{animation-delay:.34s}
+  h1.hero-title .line-w:nth-child(3) span{animation-delay:.48s}
+  @keyframes rise{to{transform:translateY(0)}}
+  h1.hero-title em{font-style:normal;color:var(--gold-soft)}
+  .hero-side{padding-bottom:10px}
+  .hero-sub{font-size:clamp(16px,1.6vw,19px);line-height:1.75;color:rgba(255,255,255,.82);font-weight:300;max-width:380px;margin-bottom:34px;opacity:0;animation:fade 1s var(--ease-out) .8s forwards}
+  @keyframes fade{to{opacity:1}}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fade 1s var(--ease-out) 1s forwards}
+  .btn{display:inline-flex;align-items:center;gap:12px;font-size:13.5px;font-weight:600;letter-spacing:.06em;padding:16px 30px;transition:all .4s var(--ease);cursor:pointer;border:none;position:relative}
+  .btn-gold{background:var(--gold);color:var(--navy);overflow:hidden}
+  .btn-gold::before{content:"";position:absolute;inset:0;background:var(--gold-soft);transform:translateX(-101%);transition:transform .45s var(--ease)}
+  .btn-gold:hover::before{transform:translateX(0)}
+  .btn-gold span{position:relative;z-index:1}
+  .btn-gold:hover .arr{transform:translateX(6px)}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .btn-ghost:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
+  .btn .arr{transition:transform .4s var(--ease)}
+
+  /* Hero scroll cue */
+  .hero-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .hero-cue .bar{width:1px;height:42px;background:linear-gradient(rgba(255,255,255,.6),transparent);position:relative;overflow:hidden}
+  .hero-cue .bar::after{content:"";position:absolute;top:-20px;left:0;width:1px;height:20px;background:var(--gold);animation:cuedrop 2s ease-in-out infinite}
+  @keyframes cuedrop{0%{top:-20px}100%{top:42px}}
+
+  /* Hero stat rail */
+  .stat-rail{position:relative;background:var(--ivory);border-bottom:1px solid var(--line)}
+  .stat-rail .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:38px 30px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+  .stat:last-child{border-right:none}
+  .stat .num{font-family:var(--serif);font-size:42px;font-weight:500;color:var(--navy);line-height:1}
+  .stat .num em{font-style:normal;color:var(--gold)}
+  .stat .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:500}
+
+  /* ---------- Section frame ---------- */
+  section{padding:130px 0;position:relative}
+  section[id]{scroll-margin-top:88px}
+  .eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .eyebrow .line{width:42px;height:1px;background:var(--gold)}
+
+  /* ---------- Who we are (asymmetric) ---------- */
+  .who{background:var(--ivory)}
+  .who-grid{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:center}
+  .who-visual{position:relative}
+  .who-visual .main{width:100%;height:600px;object-fit:cover;filter:saturate(.94) contrast(1.02)}
+  .who-visual .tag-card{position:absolute;bottom:-34px;right:-34px;background:var(--navy);color:#fff;padding:28px 32px;max-width:260px;box-shadow:0 30px 60px rgba(24,27,33,.25)}
+  .who-visual .tag-card .k{font-family:var(--serif);font-size:30px;color:var(--gold-soft);font-style:normal;margin-bottom:6px;line-height:1}
+  .who-visual .tag-card .v{font-size:13px;color:rgba(255,255,255,.78);line-height:1.6}
+  .who-text .eyebrow{margin-bottom:26px}
+  .who-text h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,52px);line-height:1.1;color:var(--navy);margin-bottom:30px;letter-spacing:-.015em}
+  .who-text h2 em{font-style:normal;color:var(--gold)}
+  .who-text .lead{font-family:var(--serif);font-style:normal;font-size:22px;color:var(--navy);line-height:1.5;margin-bottom:26px}
+  .who-text p{color:var(--slate);font-size:16.5px;line-height:1.85;margin-bottom:20px}
+  .who-meta{display:flex;gap:40px;margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
+  .who-meta .m .k{font-family:var(--serif);font-size:15px;color:var(--gold);font-style:normal;margin-bottom:4px}
+  .who-meta .m .v{font-size:13px;color:var(--slate);letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+
+  /* ---------- Services (editorial alternating) ---------- */
+  .services{background:var(--white)}
+  .services-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:90px}
+  .services-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,52px);line-height:1.08;color:var(--navy);letter-spacing:-.015em}
+  .services-head h2 em{font-style:normal;color:var(--gold)}
+  .services-head p{color:var(--slate);font-size:17px;line-height:1.8;max-width:440px}
+  .svc-list{display:flex;flex-direction:column}
+  .svc-row{display:grid;grid-template-columns:70px 1fr 1.3fr 180px;gap:36px;align-items:center;padding:44px 0;border-top:1px solid var(--line);position:relative;cursor:pointer;transition:padding .45s var(--ease)}
+  .svc-row:last-child{border-bottom:1px solid var(--line)}
+  .svc-row::before{content:"";position:absolute;left:0;top:0;height:100%;width:0;background:var(--ivory);transition:width .5s var(--ease);z-index:0}
+  .svc-row:hover::before{width:100%}
+  .svc-row>*{position:relative;z-index:1}
+  .svc-row:hover{padding-left:24px}
+  .svc-num{font-family:var(--serif);font-size:16px;color:var(--gold);font-weight:500}
+  .svc-title h3{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--navy);line-height:1.2;transition:color .4s}
+  .svc-row:hover .svc-title h3{color:var(--midnight)}
+  .svc-desc{color:var(--slate);font-size:15px;line-height:1.7}
+  .svc-tags{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);text-align:right;line-height:1.9;font-weight:500;transition:color .4s}
+  .svc-row:hover .svc-tags{color:var(--gold)}
+  .svc-arrow{position:absolute;right:0;top:50%;transform:translateY(-50%) translateX(-20px);opacity:0;color:var(--gold);font-size:22px;transition:all .45s var(--ease);z-index:1}
+  .svc-row:hover .svc-arrow{opacity:1;transform:translateY(-50%) translateX(0)}
+
+  /* ---------- Sectors (interactive tiles) ---------- */
+  .sectors{background:var(--ivory)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:70px;gap:40px}
+  .sec-head .left h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,52px);line-height:1.08;color:var(--navy);letter-spacing:-.015em;margin-top:24px}
+  .sec-head .left h2 em{font-style:normal;color:var(--gold)}
+  .sec-head .right{max-width:340px;color:var(--slate);font-size:15px;line-height:1.8}
+  .sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .sec-tile{position:relative;height:320px;overflow:hidden;cursor:pointer;background:var(--navy)}
+  .sec-tile .bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s var(--ease);filter:saturate(.7) brightness(.7)}
+  .sec-tile:hover .bg{transform:scale(1.1);filter:saturate(.9) brightness(.6)}
+  .sec-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,27,33,.92) 0%,rgba(24,27,33,.3) 60%,rgba(24,27,33,.1) 100%)}
+  .sec-tile .content{position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;z-index:1;color:#fff}
+  .sec-tile .idx{position:absolute;top:28px;right:32px;font-family:var(--serif);font-size:14px;color:var(--gold-soft);z-index:1}
+  .sec-tile h3{font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:10px;transform:translateY(8px);transition:transform .5s var(--ease)}
+  .sec-tile:hover h3{transform:translateY(0)}
+  .sec-tile p{font-size:13.5px;color:rgba(255,255,255,.78);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .5s var(--ease),margin .5s var(--ease)}
+  .sec-tile:hover p{max-height:120px;margin-bottom:14px}
+  .sec-tile .tags{display:flex;gap:8px;opacity:0;transform:translateY(10px);transition:all .5s var(--ease) .05s}
+  .sec-tile:hover .tags{opacity:1;transform:translateY(0)}
+  .sec-tile .tags span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);padding:4px 10px;border:1px solid rgba(184,92,56,.4)}
+  .sec-tile.wide{grid-column:span 2}
+  .sec-tile.alt{background:var(--midnight)}
+  .sec-extra-tile{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:36px;transition:all .4s}
+  .sec-extra-tile:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .sec-extra-tile h3{font-family:var(--serif);font-style:normal;font-size:22px;color:var(--navy);margin-bottom:12px;line-height:1.25}
+  .sec-extra-tile p{font-size:13.5px;color:var(--slate);margin-bottom:20px;line-height:1.65}
+  .sec-extra-tile a{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);display:inline-flex;gap:8px;align-items:center;transition:gap .3s}
+  .sec-extra-tile a:hover{gap:14px}
+
+  /* ---------- Approach (animated stepper) ---------- */
+  .approach{background:var(--navy);color:#fff;overflow:hidden}
+  .approach .approach-bg{position:absolute;top:0;right:0;width:50%;height:100%;background:linear-gradient(135deg,rgba(184,92,56,.06),transparent);pointer-events:none}
+  .ap-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:80px}
+  .ap-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,52px);line-height:1.08;color:#fff;letter-spacing:-.015em;margin-top:24px}
+  .ap-head h2 em{font-style:normal;color:var(--gold-soft)}
+  .ap-head p{color:rgba(255,255,255,.7);font-size:16px;line-height:1.8;max-width:380px}
+  .ap-track{position:relative}
+  .ap-track::before{content:"";position:absolute;top:54px;left:5%;right:5%;height:1px;background:rgba(255,255,255,.15)}
+  .ap-track .fill{position:absolute;top:54px;left:5%;height:1px;background:var(--gold);width:0;transition:width .8s var(--ease)}
+  .ap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+  .ap-step{padding:0 18px;text-align:center;position:relative}
+  .ap-node{width:48px;height:48px;border-radius:50%;background:var(--navy);border:1px solid rgba(255,255,255,.25);margin:30px auto 28px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;color:var(--slate-soft);transition:all .5s var(--ease);position:relative;z-index:1}
+  .ap-step:hover .ap-node{border-color:var(--gold);color:var(--gold-soft);transform:scale(1.12)}
+  .ap-node::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--gold);opacity:0;transition:all .5s}
+  .ap-step:hover .ap-node::before{opacity:.4;transform:scale(1.15)}
+  .ap-step h4{font-family:var(--serif);font-size:19px;font-weight:500;color:#fff;margin-bottom:14px}
+  .ap-step p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.7}
+
+  /* ---------- Why + Clients marquee ---------- */
+  .why{background:var(--white)}
+  .why-grid{display:grid;grid-template-columns:7fr 5fr;gap:80px;align-items:center}
+  .why-left .eyebrow{margin-bottom:24px}
+  .why-left h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,48px);line-height:1.1;color:var(--navy);margin-bottom:30px;letter-spacing:-.015em}
+  .why-left h2 em{font-style:normal;color:var(--gold)}
+  .why-left p{color:var(--slate);font-size:16.5px;line-height:1.85;margin-bottom:20px}
+  .why-left .pull{font-family:var(--serif);font-style:normal;font-size:21px;color:var(--navy);border-left:2px solid var(--gold);padding-left:22px;margin:28px 0;line-height:1.5}
+  .why-right .client-head{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:28px;display:block}
+  .clients{display:flex;flex-direction:column;gap:14px}
+  .client{padding:24px 26px;background:var(--ivory);border-left:2px solid transparent;transition:all .45s var(--ease);display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .client:hover{border-left-color:var(--gold);background:#fff;transform:translateX(8px);box-shadow:0 12px 30px rgba(24,27,33,.08)}
+  .client .name{font-family:var(--serif);font-size:17px;color:var(--navy)}
+  .client .ic{color:var(--gold);font-size:18px;opacity:0;transform:translateX(-10px);transition:all .4s}
+  .client:hover .ic{opacity:1;transform:translateX(0)}
+
+  /* ---------- Impact counters ---------- */
+  .impact{background:var(--midnight);color:#fff;padding:100px 0}
+  .impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.1)}
+  .impact-cell{background:var(--midnight);padding:50px 40px;text-align:center}
+  .impact-cell .ic{font-family:var(--serif);font-size:20px;color:var(--gold-soft);font-style:normal;margin-bottom:18px}
+  .impact-cell h4{font-family:var(--serif);font-size:24px;color:#fff;margin-bottom:12px;font-weight:500}
+  .impact-cell p{font-size:14px;color:rgba(255,255,255,.68);line-height:1.7}
+
+  /* ---------- CTA ---------- */
+  .cta{background:var(--navy);color:#fff;padding:140px 0;text-align:center;position:relative;overflow:hidden}
+  .cta .bg{position:absolute;inset:0;background-image:url('https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/20ec5c549b64.jpg');background-size:cover;background-position:center;opacity:.12;filter:grayscale(.4)}
+  .cta::after{content:"";position:absolute;width:500px;height:500px;border:1px solid rgba(184,92,56,.15);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+  .cta-inner{position:relative;max-width:760px;margin:0 auto}
+  .cta .eyebrow{color:var(--gold-soft);margin-bottom:26px;justify-content:center}
+  .cta h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,60px);line-height:1.05;margin-bottom:26px;color:#fff;letter-spacing:-.015em}
+  .cta h2 em{font-style:normal;color:var(--gold-soft)}
+  .cta p{font-size:18px;color:rgba(255,255,255,.78);margin-bottom:42px;font-weight:300}
+  .cta .btn-gold{padding:18px 40px;font-size:14.5px}
+
+  /* ---------- Footer ---------- */
+  footer{background:#0E1216;color:rgba(255,255,255,.65);padding:90px 0 40px}
+  .foot-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.4fr;gap:50px;margin-bottom:70px}
+  .foot-brand .brand{color:#fff;margin-bottom:20px}
+  .foot-brand p{font-size:14px;line-height:1.8;color:rgba(255,255,255,.55);max-width:320px}
+  .foot-brand .tag{margin-top:20px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  .foot-col h5{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:22px;font-weight:600}
+  .foot-col ul{list-style:none}
+  .foot-col li{margin-bottom:13px}
+  .foot-col a{font-size:14px;color:rgba(255,255,255,.65);transition:color .3s,padding-left .3s;display:inline-block}
+  .foot-col a:hover{color:var(--gold-soft);padding-left:6px}
+  .foot-contact p{font-size:14px;line-height:2;color:rgba(255,255,255,.65)}
+  .foot-contact a{color:var(--gold-soft)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:30px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:rgba(255,255,255,.4)}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .who-grid,.why-grid,.ap-head,.services-head{grid-template-columns:1fr;gap:40px}
+    .ap-grid{grid-template-columns:repeat(2,1fr);gap:40px 20px}
+    .ap-track::before,.ap-track .fill{display:none}
+    .sec-grid{grid-template-columns:repeat(2,1fr)}
+    .stat-rail .wrap{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}
+    .svc-row{grid-template-columns:50px 1fr 1fr 150px;gap:24px}
+    .foot-top{grid-template-columns:1fr 1fr;gap:40px}
+  }
+  @media(max-width:760px){
+    .menu{display:none}
+    .burger{display:flex}
+    .menu.open{display:flex;position:fixed;top:0;right:0;height:100vh;width:78%;max-width:340px;background:var(--navy);flex-direction:column;justify-content:center;gap:28px;padding:40px;transform:translateX(100%);transition:transform .5s var(--ease);z-index:105}
+    .menu.open{transform:translateX(0)}
+    .menu.open a{color:#fff;font-size:18px}
+    .menu.open a::after{background:var(--gold-soft)}
+    .menu.open .nav-cta{background:var(--gold);color:var(--navy)}
+    .wrap{padding:0 24px}
+    section{padding:80px 0}
+    .sec-grid{grid-template-columns:1fr}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .stat-rail .wrap{grid-template-columns:1fr}
+    .stat{border-right:none;border-bottom:1px solid var(--line)}
+    .svc-row{grid-template-columns:40px 1fr;gap:16px;padding:32px 0}
+    .svc-desc,.svc-tags,.svc-arrow{display:none}
+    .impact-grid{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr}
+    .who-visual .tag-card{right:0;bottom:0;max-width:none;position:relative;margin-top:0}
+    .who-visual .main{height:400px}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- Header -->
+<header id="header">
+  <div class="wrap">
+    <nav>
+      <a href="#" class="brand">
+        <span class="mark"><span></span><span></span></span>
+        <span>InsightBridge Partners<small>Evidence for impact</small></span>
+      </a>
+      <div class="menu" id="menu">
+        <a href="#who">About</a>
+        <a href="#services">Services</a>
+        <a href="#sectors">Sectors</a>
+        <a href="#approach">Approach</a>
+        <a href="#why">Why us</a>
+        <a href="#contact" class="nav-cta"><span>Get in touch</span></a>
+      </div>
+      <div class="burger" onclick="document.getElementById('menu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg"><div class="img" id="heroImg"></div></div>
+  <div class="hero-inner">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-eyebrow"><span class="line"></span>Africa-focused consulting</span>
+          <h1 class="hero-title">
+            <span class="line-w"><span>Evidence for</span></span>
+            <span class="line-w"><span><em>impact</em></span></span>
+            <span class="line-w"><span>across Africa.</span></span>
+          </h1>
+        </div>
+        <div class="hero-side">
+          <p class="hero-sub">We help governments, funders and social enterprises understand what works, why it works, and how to make it work better.</p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-gold"><span>Start a conversation</span><span class="arr">→</span></a>
+            <a href="#services" class="btn btn-ghost">Explore our work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-cue">
+    <span>Scroll</span>
+    <span class="bar"></span>
+  </div>
+</section>
+
+<!-- Stat rail -->
+<div class="stat-rail">
+  <div class="wrap" data-stagger>
+    <div class="stat"><div class="num"><em>04</em></div><div class="lbl">Connected services</div></div>
+    <div class="stat"><div class="num"><em>05</em></div><div class="lbl">Development sectors</div></div>
+    <div class="stat"><div class="num"><em>03</em></div><div class="lbl">Practice disciplines</div></div>
+    <div class="stat"><div class="num">Nairobi</div><div class="lbl">Rooted in Kenya · Working across Africa</div></div>
+  </div>
+</div>
+
+<!-- Who we are -->
+<section class="who" id="who">
+  <div class="wrap">
+    <div class="who-grid">
+      <div class="who-visual" data-reveal="left">
+        <img class="main" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a659ba488217.jpeg" alt="Our diverse team turning evidence into action across Africa">
+        <div class="tag-card">
+          <div class="k">Insight → Action</div>
+          <div class="v">Connecting programme designers with the evidence they need to deliver measurable results.</div>
+        </div>
+      </div>
+      <div class="who-text" data-reveal="right">
+        <span class="eyebrow"><span class="line"></span>Who we are</span>
+        <h2>Bridging data and <em>decision-making</em></h2>
+        <p class="lead">InsightBridge Partners Ltd bridges the gap between data and decision-making, turning evidence into the insight that drives lasting social change.</p>
+        <p>We are an Africa-focused consulting firm specialising in Monitoring, Evaluation, Learning and Impact, social impact advisory, and strategy consulting. We help governments, development partners, foundations and social enterprises understand what works, and how to make it work better.</p>
+        <p>Our name reflects our purpose: building the bridge between insight and action, connecting the people who design programmes with the evidence they need to deliver measurable results for the communities they serve.</p>
+        <div class="who-meta">
+          <div class="m"><div class="k">MEL &amp; Impact</div><div class="v">The evidence cycle</div></div>
+          <div class="m"><div class="k">Social Impact</div><div class="v">Measure change</div></div>
+          <div class="m"><div class="k">Strategy</div><div class="v">Built to last</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="services-head">
+      <div data-reveal>
+        <span class="eyebrow"><span class="line"></span>What we do</span>
+        <h2>Four connected services across the <em>evidence cycle</em></h2>
+      </div>
+      <p data-reveal="right">From framing the right questions to embedding the capacity that keeps good practice alive — each service informs the next.</p>
+    </div>
+    <div class="svc-list" data-stagger>
+      <div class="svc-row">
+        <div class="svc-num">01</div>
+        <div class="svc-title"><h3>Monitoring, Evaluation, Learning &amp; Impact</h3></div>
+        <div class="svc-desc">Results frameworks and theories of change, monitoring system design, baseline, midline and endline studies, process and impact evaluations, value-for-money assessments, and learning that shapes future practice.</div>
+        <div class="svc-tags">Frameworks · Evaluation · VfM</div>
+        <div class="svc-arrow">→</div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-num">02</div>
+        <div class="svc-title"><h3>Social Impact Advisory</h3></div>
+        <div class="svc-desc">Impact strategy and measurement frameworks, social return on investment analysis, stakeholder and beneficiary research, and impact reporting that meets the expectations of boards, funders and communities.</div>
+        <div class="svc-tags">SROI · Reporting · Stakeholders</div>
+        <div class="svc-arrow">→</div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-num">03</div>
+        <div class="svc-title"><h3>Strategy &amp; Programme Consulting</h3></div>
+        <div class="svc-desc">Programme and strategy design, feasibility and landscape studies, and the organisational systems needed to deliver and sustain impact, grounded in evidence and tailored to African operating contexts.</div>
+        <div class="svc-tags">Design · Feasibility · Systems</div>
+        <div class="svc-arrow">→</div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-num">04</div>
+        <div class="svc-title"><h3>Learning &amp; Capacity Strengthening</h3></div>
+        <div class="svc-desc">Tailored training, coaching and the co-design of practical tools, so that strong monitoring, evaluation and learning practices outlast any single engagement.</div>
+        <div class="svc-tags">Training · Coaching · Tools</div>
+        <div class="svc-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sectors -->
+<section class="sectors" id="sectors">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="left" data-reveal>
+        <span class="eyebrow"><span class="line"></span>Sectors we serve</span>
+        <h2>Where evidence can do the <em>most</em></h2>
+      </div>
+      <div class="right" data-reveal="right">Our focus reflects the areas most critical to inclusive development across Africa.</div>
+    </div>
+    <div class="sec-grid" data-stagger>
+      <div class="sec-tile">
+        <div class="bg" style="background-image:url('https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/68dbfb210ec1.jpg')"></div>
+        <span class="idx">01</span>
+        <div class="content">
+          <h3>Education &amp; TVET</h3>
+          <p>Tracer studies, skills-to-work transition analysis, curriculum relevance reviews, and learning outcome measurement for technical and vocational training.</p>
+          <div class="tags"><span>Skills</span><span>Learning</span></div>
+        </div>
+      </div>
+      <div class="sec-tile">
+        <div class="bg" style="background-image:url('https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1c26a1330927.jpg')"></div>
+        <span class="idx">02</span>
+        <div class="content">
+          <h3>Livelihoods for the Marginalised</h3>
+          <p>Economic inclusion, women and youth empowerment, refugee and host-community programmes, and graduation-model interventions.</p>
+          <div class="tags"><span>Inclusion</span><span>Resilience</span></div>
+        </div>
+      </div>
+      <div class="sec-tile">
+        <div class="bg" style="background-image:url('https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f3014b7b2cb6.jpg')"></div>
+        <span class="idx">03</span>
+        <div class="content">
+          <h3>Food Security</h3>
+          <p>Agricultural value chains, smallholder productivity programmes, nutrition outcomes, and resilience-building initiatives.</p>
+          <div class="tags"><span>Agriculture</span><span>Nutrition</span></div>
+        </div>
+      </div>
+      <div class="sec-tile">
+        <div class="bg" style="background-image:url('https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f68c6f8052ad.jpg')"></div>
+        <span class="idx">04</span>
+        <div class="content">
+          <h3>Blue Economy</h3>
+          <p>Fisheries, aquaculture, coastal and marine livelihoods, and sustainable use of aquatic resources across coastal and lake economies.</p>
+          <div class="tags"><span>Fisheries</span><span>Aquaculture</span></div>
+        </div>
+      </div>
+      <div class="sec-tile">
+        <div class="bg" style="background-image:url('https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f97c0d8fe2c8.jpg')"></div>
+        <span class="idx">05</span>
+        <div class="content">
+          <h3>Health</h3>
+          <p>Health systems strengthening, service delivery evaluations, community health programme assessment, and access-and-equity measurement.</p>
+          <div class="tags"><span>Systems</span><span>Access</span></div>
+        </div>
+      </div>
+      <div class="sec-extra-tile">
+        <h3>A sector not listed?</h3>
+        <p>Our evidence methods travel well. Tell us what you are trying to measure and we will scope an approach that fits.</p>
+        <a href="#contact">Talk to us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Approach -->
+<section class="approach" id="approach">
+  <div class="approach-bg"></div>
+  <div class="wrap">
+    <div class="ap-head">
+      <div data-reveal>
+        <span class="eyebrow" style="color:var(--gold-soft)"><span class="line"></span>How we work</span>
+        <h2>Rigorous, rooted, and <em>built to be used</em></h2>
+      </div>
+      <p data-reveal="right">Our principles shape every engagement — from the first question to the decision our clients are able to make.</p>
+    </div>
+    <div class="ap-track" data-reveal>
+      <div class="fill" id="apFill"></div>
+      <div class="ap-grid" data-stagger>
+        <div class="ap-step"><div class="ap-node">01</div><h4>Africa-rooted</h4><p>We understand the realities of delivering and measuring programmes across African contexts, and draw on credible national and regional data sources.</p></div>
+        <div class="ap-step"><div class="ap-node">02</div><h4>Mixed-methods</h4><p>We combine robust quantitative analysis with rich qualitative inquiry to explain not just what changed, but why.</p></div>
+        <div class="ap-step"><div class="ap-node">03</div><h4>Participatory</h4><p>We engage beneficiaries and frontline staff so that evidence reflects lived experience.</p></div>
+        <div class="ap-step"><div class="ap-node">04</div><h4>Decision-focused</h4><p>Every product is designed to answer a real question and inform a real choice.</p></div>
+        <div class="ap-step"><div class="ap-node">05</div><h4>Ethical &amp; rigorous</h4><p>We apply recognised evaluation standards and protect the people who share data with us.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why + Clients -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-left" data-reveal>
+        <span class="eyebrow"><span class="line"></span>Why InsightBridge</span>
+        <h2>Insight organisations can <em>act on</em></h2>
+        <p>We combine technical depth with a genuine understanding of African development. We do not simply produce reports; we deliver insight that organisations can act on.</p>
+        <div class="pull">We work as partners, we tell the truth about what the evidence shows, and we measure our success by the better decisions our clients are able to make.</div>
+        <p>Every engagement is built around the decision you need to make — not the report you need to file. That is what makes our evidence usable.</p>
+      </div>
+      <div class="why-right" data-reveal="right">
+        <span class="client-head">Who we work with</span>
+        <div class="clients">
+          <div class="client"><span class="name">Bilateral &amp; multilateral development agencies</span><span class="ic">→</span></div>
+          <div class="client"><span class="name">International &amp; local NGOs</span><span class="ic">→</span></div>
+          <div class="client"><span class="name">Foundations &amp; philanthropic funders</span><span class="ic">→</span></div>
+          <div class="client"><span class="name">Government ministries &amp; agencies</span><span class="ic">→</span></div>
+          <div class="client"><span class="name">Social enterprises &amp; impact-driven business</span><span class="ic">→</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Impact -->
+<section class="impact">
+  <div class="wrap">
+    <div class="impact-grid" data-stagger>
+      <div class="impact-cell"><div class="ic">Outcomes</div><h4>Meaningful results</h4><p>Decisions grounded in tested frameworks and evidence, not assumption.</p></div>
+      <div class="impact-cell"><div class="ic">Institutions</div><h4>Stronger capability</h4><p>Capacity built through evidence-informed strategy and lasting practice.</p></div>
+      <div class="impact-cell"><div class="ic">Decisions</div><h4>Better judgement</h4><p>Insight that translates cleanly into the choices organisations must make.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="cta-inner" data-reveal>
+      <span class="eyebrow"><span class="line"></span>Let's talk</span>
+      <h2>Tell us what you want to <em>understand</em></h2>
+      <p>We would welcome the opportunity to discuss how InsightBridge Partners can support your evidence and impact needs.</p>
+      <a href="mailto:info@insightbridgepartners.com" class="btn btn-gold"><span>Email our team</span><span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#" class="brand"><span class="mark"><span></span><span></span></span><span>InsightBridge Partners</span></a>
+        <p>An Africa-focused consulting firm generating rigorous, usable evidence for lasting social change.</p>
+        <div class="tag">Evidence for impact across Africa</div>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#who">About us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#sectors">Sectors</a></li>
+          <li><a href="#approach">Our approach</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Practice</h5>
+        <ul>
+          <li><a href="#services">MEL &amp; Impact</a></li>
+          <li><a href="#services">Social Impact</a></li>
+          <li><a href="#services">Strategy</a></li>
+          <li><a href="#services">Capacity</a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-contact">
+        <h5>Contact</h5>
+        <p><a href="mailto:info@insightbridgepartners.com">info@insightbridgepartners.com</a><br>+254 ___ ___ ___<br>Nairobi, Kenya<br><a href="https://www.insightbridgepartners.com">www.insightbridgepartners.com</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 InsightBridge Partners Ltd. All rights reserved.</span>
+      <span>Consulting · Social Impact · MEL &amp; Impact</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress bar
+  const prog=document.getElementById('progress');
+  // Sticky header state
+  const header=document.getElementById('header');
+  // Hero parallax
+  const heroImg=document.getElementById('heroImg');
+  // Approach fill line
+  const apFill=document.getElementById('apFill');
+  const apTrack=document.querySelector('.ap-track');
+
+  function onScroll(){
+    const st=window.pageYOffset;
+    const h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(st/h*100)+'%';
+    header.classList.toggle('scrolled', st>60);
+    if(heroImg){
+      const p=Math.min(st*0.35,200);
+      heroImg.style.transform=`translateY(${p}px) scale(1.1)`;
+    }
+    if(apTrack&&apFill){
+      const r=apTrack.getBoundingClientRect();
+      const vh=window.innerHeight;
+      const prog01=Math.max(0,Math.min(1,(vh*0.8-r.top)/((r.height+vh)*0.6)));
+      apFill.style.width=(prog01*90)+'%';
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // Reveal on scroll (single + staggered)
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('[data-reveal],[data-stagger]').forEach(el=>io.observe(el));
+
+  // Magnetic effect on gold buttons
+  document.querySelectorAll('.btn-gold,.nav-cta').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{
+      const r=btn.getBoundingClientRect();
+      const x=e.clientX-r.left-r.width/2;
+      const y=e.clientY-r.top-r.height/2;
+      btn.style.transform=`translate(${x*0.18}px,${y*0.22}px)`;
+    });
+    btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('#menu a').forEach(a=>{
+    a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
